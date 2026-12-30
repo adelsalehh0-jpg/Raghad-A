@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى رغيد ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(145deg,#fff0f4,#f9dce8,#f5e5ed);
+  font-family: Tahoma, Arial, sans-serif;
+  color: #713e50;
+  text-align: center;
+  overflow: hidden;
+}
+
+.screen {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 22px;
+}
+
+.active {
+  display: flex;
+}
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 30px;
+}
+
+.flowers {
+  font-size: 40px;
+  animation: float 2s infinite alternate;
+  margin-bottom: 25px;
+}
+
+@keyframes float {
+  to { transform: translateY(-12px); }
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 35px;
+  font-size: 20px;
+  background: #d66b91;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #b85c7b55;
+}
+
+#no {
+  background: #999;
+  position: relative;
+}
+
+.cat {
+  font-size: 125px;
+  margin-top: 40px;
+  animation: float 2s infinite alternate;
+}
+
+.name {
+  font-size: 25px;
+  font-weight: bold;
+  color: #a64c72;
+  margin-top: 10px;
+}
+
+.bubble {
+  background: white;
+  border-radius: 20px;
+  padding: 18px 24px;
+  font-size: 21px;
+  box-shadow: 0 5px 20px #0001;
+  position: relative;
+  animation: float 1.5s infinite alternate;
+}
+
+.bubble:after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  right: 45%;
+  border-width: 15px 12px 0;
+  border-style: solid;
+  border-color: white transparent transparent;
+}
+
+#final {
+  background: radial-gradient(circle at center,#35251d,#171313 75%);
+  color: white;
+  padding: 25px 12px;
+}
+
+.poem {
+  font-size: clamp(20px,5vw,27px);
+  line-height: 2;
+  color: #fff1d2;
+  text-shadow: 0 0 10px #d8a34c;
+  width: 100%;
+}
+
+.sun-line {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  font-size: clamp(17px,4.5vw,25px);
+}
+
+.golden-sun {
+  width: clamp(100px,30vw,150px);
+  height: auto;
+  flex-shrink: 0;
+  margin: 12px 0;
+  filter: drop-shadow(0 0 15px #e6b64e);
+  animation: sunshine 5s ease-in-out infinite alternate;
+}
+
+@keyframes sunshine {
+  from {
+    transform: rotate(-8deg) scale(.96);
+    filter: drop-shadow(0 0 8px #dca83e);
+  }
+  to {
+    transform: rotate(8deg) scale(1.05);
+    filter: drop-shadow(0 0 25px #ffdc79);
+  }
+}
+
+.heart {
+  position: fixed;
+  top: -30px;
+  font-size: 25px;
+  animation: fall 5s linear forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+<audio id="loveSong" preload="auto">
+  <source src="fairuz.m4a" type="audio/mp4">
+</audio>
+
+<!-- الصفحة الأولى -->
+
+<section id="welcome" class="screen active">
+
+  <div class="flowers">🌹 🌷 🌸 🌹</div>
+
+  <h1>أنتِ رغيد صح؟ ❤️</h1>
+
+  <p>عندي لك مفاجأة صغيرة...</p>
+
+  <div class="buttons">
+    <button onclick="showCat()">إي ❤️</button>
+    <button id="no" onclick="moveNo()">لا</button>
+  </div>
+
+</section>
+
+
+<!-- صفحة لولو -->
+
+<section id="catScreen" class="screen">
+
+  <div class="bubble" id="speech">
+    لولو تقول...
+  </div>
+
+  <div class="cat">🐈</div>
+
+  <div class="name">لولو 🐾</div>
+
+  <p>لولو عندها لك شيء حلو 🤍</p>
+
+</section>
+
+
+<!-- صفحة المفاجأة والشمس -->
+
+<section id="final" class="screen">
+
+  <div class="poem">
+
+    <div class="sun-line">
+
+      <span>أنا على دربو</span>
+
+      <svg class="golden-sun" viewBox="0 0 300 300"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+          <radialGradient id="gold1">
+            <stop offset="0%" stop-color="#fff5a8"/>
+            <stop offset="65%" stop-color="#edbd4e"/>
+            <stop offset="100%" stop-color="#a96b19"/>
+          </radialGradient>
+        </defs>
+
+        <g fill="url(#gold1)" stroke="#f8d77d"
+           stroke-width="3" stroke-linejoin="round">
+
+          <path d="M150 5 L170 90 L150 105 L130 90 Z"/>
+          <path d="M150 295 L130 210 L150 195 L170 210 Z"/>
+          <path d="M5 150 L90 130 L105 150 L90 170 Z"/>
+          <path d="M295 150 L210 170 L195 150 L210 130 Z"/>
+
+          <path d="M48 48 L112 105 L105 125 L85 112 Z"/>
+          <path d="M252 48 L188 105 L195 125 L215 112 Z"/>
+          <path d="M48 252 L112 195 L105 175 L85 188 Z"/>
+          <path d="M252 252 L188 195 L195 175 L215 188 Z"/>
+
+          <circle cx="150" cy="150" r="67"/>
+        </g>
+
+        <circle cx="150" cy="150" r="52"
+                fill="none" stroke="#fff1a8"
+                stroke-width="2" opacity=".6"/>
+
+        <path d="M125 125 Q145 110 170 128"
+              fill="none" stroke="#fff4c4"
+              stroke-width="4" opacity=".7"/>
+
+      </svg>
+
+      <span>ودربو عالجمال</span>
+
+    </div>
+
+    <br>
+
+    <div class="sun-line">
+
+      <span>ويا</span>
+
+      <svg class="golden-sun" viewBox="0 0 300 300"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+          <radialGradient id="gold2">
+            <stop offset="0%" stop-color="#fff5a8"/>
+            <stop offset="65%" stop-color="#edbd4e"/>
+            <stop offset="100%" stop-color="#a96b19"/>
+          </radialGradient>
+        </defs>
+
+        <g fill="url(#gold2)" stroke="#f8d77d"
+           stroke-width="3" stroke-linejoin="round">
+
+          <path d="M150 5 L170 90 L150 105 L130 90 Z"/>
+          <path d="M150 295 L130 210 L150 195 L170 210 Z"/>
+          <path d="M5 150 L90 130 L105 150 L90 170 Z"/>
+          <path d="M295 150 L210 170 L195 150 L210 130 Z"/>
+
+          <path d="M48 48 L112 105 L105 125 L85 112 Z"/>
+          <path d="M252 48 L188 105 L195 125 L215 112 Z"/>
+          <path d="M48 252 L112 195 L105 175 L85 188 Z"/>
+          <path d="M252 252 L188 195 L195 175 L215 188 Z"/>
+
+          <circle cx="150" cy="150" r="67"/>
+        </g>
+
+        <circle cx="150" cy="150" r="52"
+                fill="none" stroke="#fff1a8"
+                stroke-width="2" opacity=".6"/>
+
+        <path d="M125 125 Q145 110 170 128"
+              fill="none" stroke="#fff4c4"
+              stroke-width="4" opacity=".7"/>
+
+      </svg>
+
+      <span>المحبة</span>
+
+    </div>
+
+    <br>
+
+    <div>حكايتنا اغزلي</div>
+
+  </div>
+
+  <p style="color:#eacb9b;margin-top:35px">
+    ❤️ إلى رغيد من لولو ❤️
+  </p>
+
+</section>
+
+
+<script>
+
+function showCat() {
+const song = document.getElementById("loveSong");
+song.volume = 0.7;
+song.play().catch(() => {
+    console.log("اضغط لتشغيل الأغنية");
+});
+  document.getElementById("welcome")
+    .classList.remove("active");
+
+  document.getElementById("catScreen")
+    .classList.add("active");
+
+  setTimeout(() => {
+
+    document.getElementById("speech").innerText =
+      "لولو تقول: أنتِ أحلى حكاية 🤍";
+
+  }, 2500);
+
+  setTimeout(() => {
+
+    document.getElementById("catScreen")
+      .classList.remove("active");
+
+    document.getElementById("final")
+      .classList.add("active");
+
+  }, 6500);
+
+}
+
+function moveNo() {
+
+  const btn = document.getElementById("no");
+
+  btn.style.position = "fixed";
+
+  btn.style.left = Math.random() * 65 + "%";
+
+  btn.style.top = Math.random() * 75 + "%";
+
+}
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+
+  heart.innerHTML =
+    ["🌹","❤️","🌸","🌷"][Math.floor(Math.random()*4)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(),5000);
+
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
